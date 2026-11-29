@@ -33,6 +33,23 @@ Start the app from the activated environment.
 python3 main.py
 ```
 
+### macOS
+
+Clone or download this repository and open Terminal in the project folder.
+Install Python 3.13 and Tk with [Homebrew](https://brew.sh/). Tk is used for
+the file picker and plot window.
+
+```bash
+brew install python@3.13 python-tk@3.13
+python3.13 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 main.py
+```
+
+If the file picker or plot window fails to open, run `python3 -m tkinter`
+with the virtual environment active. A small test window should open.
+
 Choose a supported WAV file in the picker. A **16-bit PCM WAV** is a good first test. Some files with a `.wav` extension use encodings that SciPy's WAV reader does not support, such as A-law.
 
 ## Try a 440 Hz tone
