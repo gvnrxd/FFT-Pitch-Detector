@@ -1,6 +1,5 @@
 # FFT Pitch Detector
 
-<<<<<<< Updated upstream
 A Python desktop app that uses the Fast Fourier Transform (FFT) to estimate pitch from WAV audio. It displays a waveform and a frequency spectrum, and reports the estimated frequency and nearest musical note for each channel.
 
 ## What it does today
@@ -34,7 +33,6 @@ A Python desktop app for visualizing WAV audio and exploring how the Fast Fourie
 - Shows two plot windows with a labeled trace for each channel. The waveform plots amplitude over time, and the frequency spectrum plots magnitude against frequency.
 - Lets you zoom and pan to inspect individual waveform cycles or frequency peaks.
 - Reports the strongest nonzero frequency in each channel in Hz, its MIDI note value, and the nearest note name with its offset in cents.
->>>>>>> Stashed changes
 
 ## Getting started
 
@@ -81,7 +79,6 @@ Choose a supported WAV file in the picker. A **16-bit PCM WAV** is a good first 
 
 ## Try a 440 Hz tone
 
-<<<<<<< Updated upstream
 Open the included `sine-wave-440-hz.wav` sample or select another pure 440 Hz tone. Zoom in to about **10 milliseconds** on the waveform and compare two neighboring crests. They should be about **2.27 milliseconds apart**.
 
 The frequency spectrum should peak near **440 Hz**, and the terminal should report **A4** (MIDI note **69**).
@@ -101,7 +98,6 @@ For a stereo test, use a WAV with a clean **440 Hz** tone on the left and an **8
 NumPy computes a real FFT over the full clip for each channel. The app finds the strongest frequency bin above 0 Hz and maps it to the nearest note using **A4 = 440 Hz**. A negative cents offset means the estimate is flat, and a positive offset means it is sharp.
 
 This method works best for a clean, steady tone. With voice, instruments, or clips containing several notes, the strongest peak can be a harmonic or a component from a different note. Each channel gets one estimate for the entire clip.
->>>>>>> Stashed changes
 
 ## Dependencies
 
@@ -109,14 +105,9 @@ This method works best for a clean, steady tone. With voice, instruments, or cli
 | --- | --- |
 | Tkinter | Opens the WAV file picker and supports the plot windows. |
 | SciPy | Reads the sample rate and audio samples from the WAV file. |
-<<<<<<< Updated upstream
 | NumPy | Handles the sample arrays and builds the time axis. |
 | Matplotlib | Displays the waveform and provides zoom and pan controls. |
 
 ## Next milestone
 
 Add microphone input and use the FFT to estimate pitch in real time. The app will analyze short chunks of microphone audio and update the detected frequency and nearest musical note as you play or sing.
-=======
-| NumPy | Builds the time and frequency axes and computes the FFT for each channel. |
-| Matplotlib | Displays the waveform and spectrum and provides zoom and pan controls. |
->>>>>>> Stashed changes
