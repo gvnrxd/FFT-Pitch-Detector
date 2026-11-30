@@ -12,6 +12,7 @@ wav_fname = filedialog.askopenfilename(filetypes=[("WAV files", "*.wav")])
 samplerate, data = wavfile.read(wav_fname)
 mono = None
 channelSize = data.shape[1] if len(data.shape) > 1 else len(data.shape)
+numSamples = len(data)
 print(channelSize)
 
 if channelSize == 1:
@@ -21,12 +22,12 @@ elif channelSize == 2:
 else:
     print("Multichannel")
 
-print(f"{data.shape[0]} samples per channel, {channelSize} channels")
+print(f"{numSamples} samples per channel, {channelSize} channels")
 
-length = data.shape[0] / samplerate
+length = numSamples / samplerate
 print(f"File is {length:.2f}s long")
 
-time = np.linspace(0.0, length, data.shape[0])
+time = np.arange(numSamples) / samplerate
 
 if channelSize == 1:
     plt.plot(time, data, label="Mono")
@@ -43,7 +44,9 @@ plt.xlabel("Time [s]")
 plt.ylabel("Amplitude")
 
 plt.tight_layout(pad=1.5, rect=(0.05, 0, 0.95, 1))
-plt.gcf().canvas.manager.set_window_title("FFT Pitch Detector")
+manager = plt.gcf().canvas.manager
+if manager is not None:
+    manager.set_window_title("Amplitude vs. Time Graph")
 
 plt.xlim(0, length)
 plt.show()
