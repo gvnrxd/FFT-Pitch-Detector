@@ -1,13 +1,28 @@
 # FFT Pitch Detector
 
-A Python desktop app for visualizing WAV audio and exploring how the Fast Fourier Transform (FFT) can estimate pitch. The current version plots mono, stereo, and multichannel waveforms. The next milestone is to display a frequency spectrum and estimate the pitch of a single note.
+A Python desktop app that uses the Fast Fourier Transform (FFT) to estimate pitch from WAV audio. It displays a waveform and a frequency spectrum, and reports the estimated frequency and nearest musical note for each channel.
 
 ## What it does today
 
-- Opens a desktop file picker for selecting a WAV file.
-- Prints the clip duration, channel count, and number of samples per channel.
-- Plots amplitude over time with a labeled trace for each channel.
-- Lets you zoom and pan to inspect individual cycles or compare channels.
+- Opens a desktop file picker to select a mono, stereo, or multichannel WAV file.
+- Prints the clip duration, sample rate, channel count, and number of samples per channel.
+- Plots amplitude over time as a waveform and magnitude against frequency as an FFT spectrum, with labeled traces for each channel.
+- Lets you zoom and pan to inspect individual waveform cycles and frequency peaks.
+- Estimates pitch from the strongest frequency peak above 0 Hz in each channel and reports the frequency in Hz, MIDI note value, nearest musical note, and how sharp or flat it is in cents.
+
+## Screenshots
+
+### Waveform and frequency spectrum
+
+![Zoomed waveform and frequency spectrum for a 440 Hz tone](docs/screenshots/waveform-and-spectrum.png)
+
+### Detected pitch
+
+![Terminal output showing 440.00 Hz, MIDI note 69, and A4](docs/screenshots/detected-pitch.png)
+
+### WAV file picker
+
+![File picker showing the included 440 Hz WAV sample](docs/screenshots/wav-file-picker.png)
 
 ## Getting started
 
@@ -54,9 +69,11 @@ Choose a supported WAV file in the picker. A **16-bit PCM WAV** is a good first 
 
 ## Try a 440 Hz tone
 
-Open `sine-wave-440-hz.wav` if it's included in your checkout, or select another pure 440 Hz tone. Zoom in to about **10 milliseconds** and compare two neighboring crests. They should be about **2.27 milliseconds apart**, since a 440 Hz tone completes 440 cycles per second.
+Open the included `sine-wave-440-hz.wav` sample or select another pure 440 Hz tone. Zoom in to about **10 milliseconds** on the waveform and compare two neighboring crests. They should be about **2.27 milliseconds apart**.
 
-For a stereo test, use a WAV with different tones on the left and right. A 440 Hz left channel and an 880 Hz right channel should show the right waveform cycling twice as fast over the same time interval.
+The frequency spectrum should peak near **440 Hz**, and the terminal should report **A4** (MIDI note **69**).
+
+For a stereo test, use a WAV with a **440 Hz** tone on the left and an **880 Hz** tone on the right. The right waveform should cycle twice as fast, and the terminal should report **A4** on the left and **A5** on the right.
 
 ## Dependencies
 
@@ -69,4 +86,4 @@ For a stereo test, use a WAV with different tones on the left and right. A 440 H
 
 ## Next milestone
 
-Compute the **discrete Fourier transform (DFT)** with NumPy's **fast Fourier transform (FFT)**, plot magnitude against frequency, and estimate the pitch of a clean tone. The 440 Hz test tone should produce a peak near **440 Hz** in that spectrum.
+Add microphone input and use the FFT to estimate pitch in real time. The app will analyze short chunks of microphone audio and update the detected frequency and nearest musical note as you play or sing.
