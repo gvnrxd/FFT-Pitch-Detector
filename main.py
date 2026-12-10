@@ -1,12 +1,59 @@
 import math
+import subprocess
+from pathlib import Path
 from tkinter import filedialog
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.io import wavfile
 
 # import sounddevice as sd
+from scipy.io import wavfile
 
+# Recording test
+rec_choice = input("Do you want to record an audio? (Yes (y) / No( n)): ").lower()
+if (rec_choice) == "y":
+    fs_rec = 44_100
+    rec_seconds = 5
+    frame_count = fs_rec * rec_seconds
+    audio_dir = Path("audio")
+    audio_dir.mkdir(exist_ok=True)
+
+    print("Recording...", flush=True)
+    capture = subprocess.run(
+        [
+            "timeout",
+            "--foreground",
+            "--kill-after=2s",
+            "6s",
+            "parec",
+            "--device=RDPSource",
+            "--raw",
+            "--format=s16le",
+            f"--rate={fs_rec}",
+            "--channels=1",
+        ],
+        stdout=subprocess.PIPE,
+        check=False,
+    )
+    if capture.returncode not in (0, 124):
+        capture.check_returncode()
+
+    if not capture.stdout:
+        raise RuntimeError("No microphone audio was captured.")
+
+    samples = np.frombuffer(capture.stdout, dtype="<i2")
+    print(f"Captured {samples.size:,} samples ({samples.size / 44_100:.2f} seconds)")
+
+    # Exit status 124 is expected when timeout stops parec.
+    if capture.returncode != 124:
+        capture.check_returncode()
+
+    if len(capture.stdout) < frame_count * 2:
+        raise RuntimeError("The microphone returned fewer than five seconds of audio.")
+
+    recording = np.frombuffer(capture.stdout, dtype="<i2", count=frame_count)
+    wavfile.write(audio_dir / "recording.wav", fs_rec, recording)
+    print("Done recording! Saved recording.wav")
 
 wav_fname = filedialog.askopenfilename(filetypes=[("WAV files", "*.wav")])
 
@@ -86,5 +133,8 @@ for channel, peak_index in enumerate(np.atleast_1d(peak_indices)):
     print(f"Pitch frequency: {peak_frequency:.2f} Hz")
     print(f"MIDI note: {midi_note:.2f}")
     print(f"Detected note: {note}{octave} ({cents:+.1f} cents)")
+
+    print(f"Complex coefficient for 440Hz: {fft_vals[220]}")
+    print(f"Magnitude of ^ coefficient: {abs(fft_vals[220])}")
 
 plt.show()
